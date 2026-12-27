@@ -2,16 +2,110 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Поймай квадрат</title>
+    <title>Поймай квадрат — Cyber Edition</title>
     <style>
-        body { font-family: sans-serif; text-align: center; background: #222; color: #fff; }
-        #game-area {
-            width: 400px; height: 400px; border: 2px solid #fff;
-            margin: 20px auto; position: relative; background: #333;
+        /* Анимированный фон всей страницы */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            user-select: none;
         }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Игровой заголовок и счёт */
+        h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        #score {
+            color: #00f3ff;
+            font-weight: bold;
+        }
+
+        /* Игровая кнопка */
+        button {
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #0f0c29;
+            background: #00f3ff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.9);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Игровое поле с неоновой рамкой и сеткой */
+        #game-area {
+            width: 400px;
+            height: 400px;
+            margin: 25px auto;
+            position: relative;
+            border: 2px solid #00f3ff;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.3), inset 0 0 25px rgba(0, 243, 255, 0.15);
+            background-color: rgba(15, 12, 41, 0.75);
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.08) 1px, transparent 1px);
+            background-size: 25px 25px;
+            overflow: hidden;
+        }
+
+        /* Пульсирующий неоновый квадрат */
         #target {
-            width: 50px; height: 50px; background: #ff4757;
-            position: absolute; cursor: pointer; top: 175px; left: 175px;
+            width: 50px;
+            height: 50px;
+            background: #ff0055;
+            border: 2px solid #ff80ab;
+            border-radius: 8px;
+            position: absolute;
+            cursor: pointer;
+            top: 175px;
+            left: 175px;
+            box-shadow: 0 0 15px #ff0055, 0 0 30px #ff0055;
+            transition: top 0.12s ease-out, left 0.12s ease-out, transform 0.1s;
+            animation: pulseTarget 1.5s infinite alternate;
+        }
+
+        #target:active {
+            transform: scale(0.85);
+        }
+
+        @keyframes pulseTarget {
+            from { box-shadow: 0 0 12px #ff0055, 0 0 20px #ff0055; }
+            to { box-shadow: 0 0 20px #ff0055, 0 0 40px #ff4081; }
         }
     </style>
 </head>
@@ -39,6 +133,9 @@
         function resetGame() {
             score = 0;
             scoreDisplay.innerText = score;
+            // Исправлен баг: возвращаем квадрат в центр поля
+            target.style.left = '175px';
+            target.style.top = '175px';
         }
     </script>
 </body>
