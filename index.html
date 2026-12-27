@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Поймай квадрат</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #222; color: #fff; }
+        #game-area {
+            width: 400px; height: 400px; border: 2px solid #fff;
+            margin: 20px auto; position: relative; background: #333;
+        }
+        #target {
+            width: 50px; height: 50px; background: #ff4757;
+            position: absolute; cursor: pointer; top: 175px; left: 175px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Счёт: <span id="score">0</span></h1>
+    <button onclick="resetGame()">Сбросить счёт</button>
+    <div id="game-area">
+        <div id="target" onclick="hitTarget()"></div>
+    </div>
+
+    <script>
+        let score = 0;
+        const target = document.getElementById('target');
+        const scoreDisplay = document.getElementById('score');
+
+        function hitTarget() {
+            score++;
+            scoreDisplay.innerText = score;
+            const randomX = Math.floor(Math.random() * 350);
+            const randomY = Math.floor(Math.random() * 350);
+            target.style.left = randomX + 'px';
+            target.style.top = randomY + 'px';
+        }
+
+        function resetGame() {
+            score = 0;
+            scoreDisplay.innerText = score;
+        }
+    </script>
+</body>
+</html>
